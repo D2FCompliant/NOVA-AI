@@ -10,3 +10,4 @@ out-d2f/
 
 .cloudflare-static/
 .wrangler/
+.cloudflare-generated/

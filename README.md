@@ -102,7 +102,7 @@ npm ci
 npm run build:d2f
 ```
 
-Copier le contenu du dossier `out-d2f/` dans `nova/admin/business-simulator/` sous la racine web existante. Servir `index.html` par défaut pour ce répertoire et vérifier l’ouverture de `https://d2fcompliant.org/nova/admin/business-simulator/#usage`. Le navigateur traite le domaine de production et l’aperçu comme deux espaces de stockage distincts. L’export JSON permet de transférer un scénario.
+Le dossier `out-d2f/` est l’export utilisé par le Worker. Pour conserver la protection du simulateur, servir ce chemin via le Worker authentifié ou appliquer une authentification équivalente à tout le sous-arbre sur l’hébergement. Le navigateur traite le domaine de production et l’aperçu comme deux espaces de stockage distincts. L’export JSON permet de transférer un scénario.
 
 ### Cloudflare Workers
 
@@ -113,4 +113,8 @@ npm ci
 npx wrangler deploy --dry-run
 ```
 
-Une fois le Worker déployé, tester le chemin `/nova/admin/business-simulator/#usage` sur son URL Cloudflare. Pour utiliser le domaine D2F, configurer le routage HTTPS de ce chemin sur l’hébergement existant, de façon à conserver le reste du site. La publication du Worker et le routage du domaine sont deux opérations distinctes.
+Configurer dans Cloudflare Zero Trust une application Access couvrant `/nova/admin/business-simulator` et ses fichiers, avec une politique limitée aux personnes autorisées. Renseigner `CF_ACCESS_TEAM_URL` et `CF_ACCESS_AUD` dans les variables du Worker. Le Worker vérifie lui-même la signature, l’émetteur, l’audience et l’expiration du jeton Access. Une configuration manquante produit HTTP 503. Une assertion manquante ou invalide produit HTTP 403. Les fichiers JavaScript et CSS passent par le même contrôle.
+
+Les réponses du simulateur portent une politique de sécurité des contenus, un en-tête anti-détection MIME, une politique sans référent et un cache privé désactivé. Les scripts d’hydratation Next.js sont autorisés par leurs empreintes calculées au build.
+
+Pour utiliser le domaine D2F, configurer le routage HTTPS du seul sous-arbre NOVA en conservant le reste du site. Avant ouverture, vérifier avec une session autorisée le rendu et l’écran **Usage IA**, puis vérifier avec une session anonyme l’absence d’accès à la page et aux fichiers. Contrôler ensuite l’accueil et les pages existantes.
