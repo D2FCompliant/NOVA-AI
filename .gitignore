@@ -7,3 +7,6 @@ test-results/
 playwright-report/
 
 out-d2f/
+
+.cloudflare-static/
+.wrangler/

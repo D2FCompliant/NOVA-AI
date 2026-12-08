@@ -103,3 +103,14 @@ npm run build:d2f
 ```
 
 Copier le contenu du dossier `out-d2f/` dans `nova/admin/business-simulator/` sous la racine web existante. Servir `index.html` par défaut pour ce répertoire et vérifier l’ouverture de `https://d2fcompliant.org/nova/admin/business-simulator/#usage`. Le navigateur traite le domaine de production et l’aperçu comme deux espaces de stockage distincts. L’export JSON permet de transférer un scénario.
+
+### Cloudflare Workers
+
+Le Worker `nova-ai` utilise l’export statique. Dans Workers Builds, utiliser la racine du dépôt et la commande de déploiement `npx wrangler deploy`. La commande de build distincte peut rester vide. `wrangler.jsonc` exécute automatiquement `npm run build:cloudflare` et sert les fichiers de `.cloudflare-static/`.
+
+```bash
+npm ci
+npx wrangler deploy --dry-run
+```
+
+Une fois le Worker déployé, tester le chemin `/nova/admin/business-simulator/#usage` sur son URL Cloudflare. Pour utiliser le domaine D2F, configurer le routage HTTPS de ce chemin sur l’hébergement existant, de façon à conserver le reste du site. La publication du Worker et le routage du domaine sont deux opérations distinctes.

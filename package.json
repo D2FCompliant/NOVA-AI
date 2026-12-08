@@ -9,7 +9,8 @@
     "lint": "eslint . && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "build:d2f": "NOVA_D2F_STATIC=1 next build"
+    "build:d2f": "NOVA_D2F_STATIC=1 next build",
+    "build:cloudflare": "npm run build:d2f && node scripts/stage-cloudflare-assets.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
@@ -37,6 +38,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "4.171.1"
   }
 }
